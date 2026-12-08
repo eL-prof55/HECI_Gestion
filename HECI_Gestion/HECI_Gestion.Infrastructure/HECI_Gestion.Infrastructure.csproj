@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="Serilog" Version="4.4.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Les scripts SQL sont intégrés à la DLL : ils ne peuvent plus manquer à côté de l'exécutable. -->
+    <EmbeddedResource Include="Migrations\*.sql" />
+    <!-- Logo imprimé en tête du relevé de notes -->
+    <EmbeddedResource Include="Pdf\Ressources\LogoHeciFondBlanc.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HECI_Gestion.Infrastructure.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HECI_Gestion.Application\HECI_Gestion.Application.csproj" />
+    <ProjectReference Include="..\HECI_Gestion.Domain\HECI_Gestion.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

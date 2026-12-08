@@ -1,0 +1,34 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.UtilisateursView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnNouvelUtilisateur_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Nouvel utilisateur" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"
+                       Text="Un nouvel utilisateur doit changer son mot de passe à sa première connexion."/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgUtilisateurs">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nom d'utilisateur" Binding="{Binding NomUtilisateur}" Width="170"/>
+                    <DataGridTextColumn Header="Nom complet" Binding="{Binding NomComplet}" Width="*"/>
+                    <DataGridTextColumn Header="Rôle" Binding="{Binding Role}" Width="120"/>
+                    <DataGridTextColumn Header="Actif" Binding="{Binding EstActif, Converter={StaticResource BooleenVersOuiNon}}" Width="80"/>
+                    <DataGridTextColumn Header="Dernière connexion (UTC)"
+                                        Binding="{Binding DerniereConnexion, StringFormat=dd/MM/yyyy HH:mm, TargetNullValue=Jamais}" Width="190"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

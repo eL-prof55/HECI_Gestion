@@ -1,0 +1,44 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.InscriptionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnNouvelleInscription_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Nouvelle inscription" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="TxtNombreInscriptions" Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgInscriptions">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Matricule" Binding="{Binding Etudiant.Matricule}" Width="130"/>
+                    <DataGridTextColumn Header="Nom" Binding="{Binding Etudiant.Nom}" Width="150"/>
+                    <DataGridTextColumn Header="Prénoms" Binding="{Binding Etudiant.Prenoms}" Width="*"/>
+                    <DataGridTextColumn Header="Année" Binding="{Binding AnneeScolaire.Libelle}" Width="110"/>
+                    <DataGridTextColumn Header="Filière" Binding="{Binding Filiere.Libelle}" Width="170"/>
+                    <DataGridTextColumn Header="Niveau" Binding="{Binding Niveau.Libelle}" Width="100"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding DateInscription, StringFormat=dd/MM/yyyy}" Width="105"/>
+                    <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="100"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="120"/>
+                    <DataGridTemplateColumn Header="" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Changer le statut" Style="{StaticResource BoutonDiscret}"
+                                        Click="BtnChangerStatut_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

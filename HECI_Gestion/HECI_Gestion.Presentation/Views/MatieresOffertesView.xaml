@@ -1,0 +1,34 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.MatieresOffertesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnAjouter_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Offrir une matière" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"
+                       Text="Une classe = une année + une filière + un niveau. Chaque matière offerte y reçoit un coefficient."/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgMatieresOffertes">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Année" Binding="{Binding AnneeScolaire.Libelle}" Width="110"/>
+                    <DataGridTextColumn Header="Filière" Binding="{Binding Filiere.Libelle}" Width="190"/>
+                    <DataGridTextColumn Header="Niveau" Binding="{Binding Niveau.Libelle}" Width="110"/>
+                    <DataGridTextColumn Header="Matière" Binding="{Binding Matiere.Libelle}" Width="*"/>
+                    <DataGridTextColumn Header="Coefficient" Binding="{Binding Coefficient, Converter={StaticResource CentiemesVersDecimal}}" Width="110"/>
+                    <DataGridTextColumn Header="Volume horaire" Binding="{Binding VolumeHoraire, StringFormat={}{0} h}" Width="130"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

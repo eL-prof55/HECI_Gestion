@@ -1,0 +1,34 @@
+<Window x:Class="HECI_Gestion.Presentation.Views.NouvelUtilisateurWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nouvel utilisateur"
+        Width="460"
+        Style="{StaticResource FenetreDialogue}">
+
+    <StackPanel Margin="28">
+        <TextBlock Text="Nouvel utilisateur" Style="{StaticResource TitreDialogue}"/>
+        <TextBlock Style="{StaticResource TexteSecondaire}" Margin="0,4,0,20"
+                   Text="Mot de passe provisoire : au moins 8 caractères, avec une lettre et un chiffre."/>
+
+        <TextBlock Text="Nom d'utilisateur *" Style="{StaticResource LibelleChamp}"/>
+        <TextBox x:Name="TxtNomUtilisateur" MaxLength="50" Margin="0,0,0,14"/>
+
+        <TextBlock Text="Nom complet *" Style="{StaticResource LibelleChamp}"/>
+        <TextBox x:Name="TxtNomComplet" MaxLength="150" Margin="0,0,0,14"/>
+
+        <TextBlock Text="Mot de passe provisoire *" Style="{StaticResource LibelleChamp}"/>
+        <PasswordBox x:Name="TxtMotDePasse" Margin="0,0,0,14"/>
+
+        <TextBlock Text="Rôle *" Style="{StaticResource LibelleChamp}"/>
+        <ComboBox x:Name="CmbRole">
+            <ComboBoxItem Content="Secrétaire" Tag="Secretaire" IsSelected="True"/>
+            <ComboBoxItem Content="Administrateur" Tag="Admin"/>
+        </ComboBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="Annuler" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="BtnCreer" Content="Créer" IsDefault="True"
+                    Style="{StaticResource BoutonPrincipal}" Click="BtnCreer_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

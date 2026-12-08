@@ -1,0 +1,56 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,20">
+            <Border Style="{StaticResource Carte}" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Étudiants" Style="{StaticResource LibelleIndicateur}"/>
+                    <TextBlock x:Name="TxtNombreEtudiants" Text="—" Style="{StaticResource ValeurIndicateur}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="Inscriptions actives" Style="{StaticResource LibelleIndicateur}"/>
+                    <TextBlock x:Name="TxtNombreInscriptionsActives" Text="—" Style="{StaticResource ValeurIndicateur}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="Encaissé ce mois-ci" Style="{StaticResource LibelleIndicateur}"/>
+                    <TextBlock x:Name="TxtTotalPaiementsDuMois" Text="—" Style="{StaticResource ValeurIndicateur}"
+                               Foreground="{StaticResource PinceauSucces}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Année active" Style="{StaticResource LibelleIndicateur}"/>
+                    <TextBlock x:Name="TxtAnneeActive" Text="—" Style="{StaticResource ValeurIndicateur}"
+                               Foreground="{StaticResource PinceauPrimaire}"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Dernières inscriptions" Style="{StaticResource TitreCarte}"
+                           Margin="20,18,20,12"/>
+                <DataGrid x:Name="DgDernieresInscriptions">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Matricule" Binding="{Binding Etudiant.Matricule}" Width="130"/>
+                        <DataGridTextColumn Header="Nom" Binding="{Binding Etudiant.Nom}" Width="160"/>
+                        <DataGridTextColumn Header="Prénoms" Binding="{Binding Etudiant.Prenoms}" Width="*"/>
+                        <DataGridTextColumn Header="Filière" Binding="{Binding Filiere.Libelle}" Width="180"/>
+                        <DataGridTextColumn Header="Niveau" Binding="{Binding Niveau.Libelle}" Width="110"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding DateInscription, StringFormat=dd/MM/yyyy}" Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

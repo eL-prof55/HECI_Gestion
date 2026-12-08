@@ -1,0 +1,33 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.TarifsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnNouveauTarif_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Nouveau tarif" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center" Margin="0,0,16,0"
+                       Text="Ordre de priorité : tarif de la filière, puis du Panthéon, puis tarif général du niveau."/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgTarifs">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Année" Binding="{Binding AnneeScolaire.Libelle}" Width="120"/>
+                    <DataGridTextColumn Header="Niveau" Binding="{Binding Niveau.Libelle}" Width="130"/>
+                    <DataGridTextColumn Header="Filière" Binding="{Binding Filiere.Libelle, TargetNullValue=—}" Width="*"/>
+                    <DataGridTextColumn Header="Panthéon" Binding="{Binding Pantheon.Libelle, TargetNullValue=—}" Width="160"/>
+                    <DataGridTextColumn Header="Montant" Binding="{Binding Montant, StringFormat={}{0:N0} FCFA}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

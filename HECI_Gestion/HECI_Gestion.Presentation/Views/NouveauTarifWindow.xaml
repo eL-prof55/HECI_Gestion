@@ -1,0 +1,53 @@
+<Window x:Class="HECI_Gestion.Presentation.Views.NouveauTarifWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nouveau tarif de scolarité"
+        Width="480"
+        Style="{StaticResource FenetreDialogue}">
+
+    <StackPanel Margin="28">
+        <TextBlock Text="Nouveau tarif de scolarité" Style="{StaticResource TitreDialogue}"/>
+        <TextBlock Style="{StaticResource TexteSecondaire}" Margin="0,4,0,20"
+                   Text="Laissez la filière et le Panthéon vides pour un tarif général du niveau."/>
+
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Année scolaire *" Style="{StaticResource LibelleChamp}"/>
+                <ComboBox x:Name="CmbAnnee" DisplayMemberPath="Libelle" SelectedValuePath="Id"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Niveau *" Style="{StaticResource LibelleChamp}"/>
+                <ComboBox x:Name="CmbNiveau" DisplayMemberPath="Libelle" SelectedValuePath="Id"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Filière (facultatif)" Style="{StaticResource LibelleChamp}"/>
+        <DockPanel Margin="0,0,0,14">
+            <Button DockPanel.Dock="Right" Content="Effacer" Style="{StaticResource BoutonDiscret}" Margin="6,0,0,0"
+                    Click="BtnEffacerFiliere_Click"/>
+            <ComboBox x:Name="CmbFiliere" DisplayMemberPath="Libelle" SelectedValuePath="Id"
+                      SelectionChanged="CmbFiliere_SelectionChanged"/>
+        </DockPanel>
+
+        <TextBlock Text="Panthéon (facultatif, si aucune filière)" Style="{StaticResource LibelleChamp}"/>
+        <DockPanel Margin="0,0,0,14">
+            <Button DockPanel.Dock="Right" Content="Effacer" Style="{StaticResource BoutonDiscret}" Margin="6,0,0,0"
+                    Click="BtnEffacerPantheon_Click"/>
+            <ComboBox x:Name="CmbPantheon" DisplayMemberPath="Libelle" SelectedValuePath="Id"/>
+        </DockPanel>
+
+        <TextBlock Text="Montant (FCFA) *" Style="{StaticResource LibelleChamp}"/>
+        <TextBox x:Name="TxtMontant"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="Annuler" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="BtnEnregistrer" Content="Enregistrer" IsDefault="True"
+                    Style="{StaticResource BoutonPrincipal}" Click="BtnEnregistrer_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

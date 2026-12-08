@@ -1,0 +1,38 @@
+<Window x:Class="HECI_Gestion.Presentation.Views.NouvelleAnneeScolaireWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nouvelle année scolaire"
+        Width="460"
+        Style="{StaticResource FenetreDialogue}">
+
+    <StackPanel Margin="28">
+        <TextBlock Text="Nouvelle année scolaire" Style="{StaticResource TitreDialogue}"/>
+        <TextBlock Text="Les semestres 1 et 2 seront créés automatiquement."
+                   Style="{StaticResource TexteSecondaire}" Margin="0,4,0,20"/>
+
+        <TextBlock Text="Libellé (ex : 2025-2026) *" Style="{StaticResource LibelleChamp}"/>
+        <TextBox x:Name="TxtLibelle" MaxLength="20" Margin="0,0,0,14"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Date de début *" Style="{StaticResource LibelleChamp}"/>
+                <DatePicker x:Name="DpDateDebut"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Date de fin *" Style="{StaticResource LibelleChamp}"/>
+                <DatePicker x:Name="DpDateFin"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="Annuler" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="BtnCreer" Content="Créer" IsDefault="True"
+                    Style="{StaticResource BoutonPrincipal}" Click="BtnCreer_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

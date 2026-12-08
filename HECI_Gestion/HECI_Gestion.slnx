@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="HECI_Gestion.Domain/HECI_Gestion.Domain.csproj" />
+    <Project Path="HECI_Gestion.Application/HECI_Gestion.Application.csproj" />
+    <Project Path="HECI_Gestion.Infrastructure/HECI_Gestion.Infrastructure.csproj" />
+    <Project Path="HECI_Gestion.Presentation/HECI_Gestion.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="HECI_Gestion.Domain.Tests/HECI_Gestion.Domain.Tests.csproj" Id="174205f1-3cc9-4db3-bdfd-26ba0d53f46f" />
+    <Project Path="HECI_Gestion.Application.Tests/HECI_Gestion.Application.Tests.csproj" />
+    <Project Path="HECI_Gestion.Infrastructure.Tests/HECI_Gestion.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

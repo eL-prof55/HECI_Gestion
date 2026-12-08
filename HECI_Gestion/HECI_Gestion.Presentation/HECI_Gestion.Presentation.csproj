@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>HECI Gestion</AssemblyTitle>
+    <Product>HECI Gestion</Product>
+    <Company>HECI Paris-Montréal Yaoundé</Company>
+    <Copyright>© HECI Paris-Montréal Yaoundé</Copyright>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Ressources\Icones\HeciGestion.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Logos intégrés à l'exécutable (accessibles par "/Ressources/Images/...") -->
+    <Resource Include="Ressources\Images\*.png" />
+    <Resource Include="Ressources\Icones\HeciGestion.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HECI_Gestion.Application\HECI_Gestion.Application.csproj" />
+    <ProjectReference Include="..\HECI_Gestion.Domain\HECI_Gestion.Domain.csproj" />
+    <ProjectReference Include="..\HECI_Gestion.Infrastructure\HECI_Gestion.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

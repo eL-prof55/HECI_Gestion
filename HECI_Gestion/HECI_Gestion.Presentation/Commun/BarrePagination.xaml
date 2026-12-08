@@ -1,0 +1,24 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Commun.BarrePagination"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="20,10">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="BtnPagePrecedente" Style="{StaticResource BoutonDiscret}" Click="BtnPagePrecedente_Click"
+                    ToolTip="Page précédente">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE76B;" FontSize="11"/>
+                    <TextBlock Text="Précédente" Margin="6,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="TxtNumeroPage" VerticalAlignment="Center" Margin="14,0" FontWeight="SemiBold"/>
+            <Button x:Name="BtnPageSuivante" Style="{StaticResource BoutonDiscret}" Click="BtnPageSuivante_Click"
+                    ToolTip="Page suivante">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Suivante" Margin="0,0,6,0"/>
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE76C;" FontSize="11"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+        <TextBlock x:Name="TxtElementsAffiches" Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"/>
+    </DockPanel>
+</UserControl>

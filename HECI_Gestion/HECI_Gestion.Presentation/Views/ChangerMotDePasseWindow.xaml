@@ -1,0 +1,33 @@
+<Window x:Class="HECI_Gestion.Presentation.Views.ChangerMotDePasseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Changer le mot de passe"
+        Width="440"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource FenetreDialogue}">
+
+    <StackPanel Margin="28">
+        <TextBlock Text="Changer le mot de passe" Style="{StaticResource TitreDialogue}"/>
+        <TextBlock x:Name="TxtExplication" Style="{StaticResource TexteSecondaire}" Margin="0,6,0,20"
+                   Text="Au moins 8 caractères, avec au moins une lettre et un chiffre."/>
+
+        <StackPanel x:Name="ZoneMotDePasseActuel" Margin="0,0,0,14">
+            <TextBlock Text="Mot de passe actuel" Style="{StaticResource LibelleChamp}"/>
+            <PasswordBox x:Name="TxtMotDePasseActuel"/>
+        </StackPanel>
+
+        <TextBlock Text="Nouveau mot de passe" Style="{StaticResource LibelleChamp}"/>
+        <PasswordBox x:Name="TxtNouveauMotDePasse" Margin="0,0,0,14"/>
+
+        <TextBlock Text="Confirmer le nouveau mot de passe" Style="{StaticResource LibelleChamp}"/>
+        <PasswordBox x:Name="TxtConfirmationMotDePasse" Margin="0,0,0,12"/>
+
+        <TextBlock x:Name="TxtErreur" Style="{StaticResource TexteErreur}" Visibility="Collapsed" Margin="0,0,0,8"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Annuler" IsCancel="True" Margin="0,0,10,0" Click="BtnAnnuler_Click"/>
+            <Button x:Name="BtnEnregistrer" Content="Enregistrer" IsDefault="True"
+                    Style="{StaticResource BoutonPrincipal}" Click="BtnEnregistrer_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

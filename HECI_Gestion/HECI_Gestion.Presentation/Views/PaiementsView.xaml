@@ -1,0 +1,44 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.PaiementsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnNouveauPaiement_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Nouveau paiement" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="TxtNombrePaiements" Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgPaiements">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Date" Binding="{Binding DatePaiement, StringFormat=dd/MM/yyyy}" Width="105"/>
+                    <DataGridTextColumn Header="Matricule" Binding="{Binding Inscription.Etudiant.Matricule}" Width="120"/>
+                    <DataGridTextColumn Header="Étudiant" Binding="{Binding Inscription.Etudiant.NomComplet}" Width="*"/>
+                    <DataGridTextColumn Header="Année" Binding="{Binding Inscription.AnneeScolaire.Libelle}" Width="100"/>
+                    <DataGridTextColumn Header="Montant" Binding="{Binding Montant, StringFormat={}{0:N0} FCFA}" Width="140"/>
+                    <DataGridTextColumn Header="Référence" Binding="{Binding Reference}" Width="130"/>
+                    <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="90"/>
+                    <DataGridTemplateColumn x:Name="ColonneActions" Header="" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Annuler" Style="{StaticResource BoutonDiscret}"
+                                        Foreground="{StaticResource PinceauDanger}"
+                                        IsEnabled="{Binding EstValide}" Tag="{Binding Id}"
+                                        Click="BtnAnnulerPaiement_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

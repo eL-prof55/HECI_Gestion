@@ -1,0 +1,173 @@
+﻿<Window x:Class="HECI_Gestion.Presentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HECI Gestion"
+        Height="780" Width="1320" MinHeight="620" MinWidth="1080"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Style="{StaticResource FenetrePrincipale}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Barre latérale ===== -->
+        <Border Grid.Column="0" Background="{StaticResource PinceauBarreLaterale}">
+            <DockPanel>
+                <!-- Logo sur fond bleu : la barre latérale reprend exactement son bleu (#011A52) -->
+                <StackPanel DockPanel.Dock="Top" Margin="14,18,14,6">
+                    <Image Source="/Ressources/Images/LogoHeciFondBleu.png" Width="214"
+                           RenderOptions.BitmapScalingMode="HighQuality" ToolTip="HECI Paris - Montréal · Yaoundé"/>
+                    <Border Height="3" Width="56" CornerRadius="2" Margin="0,12,0,0"
+                            Background="{StaticResource PinceauAccent}" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Utilisateur connecté -->
+                <Border DockPanel.Dock="Bottom" Margin="12" Padding="12" CornerRadius="10"
+                        Background="{StaticResource PinceauBarreLateraleSurvol}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="17" Background="#374151">
+                                <TextBlock x:Name="TxtInitialesUtilisateur" Foreground="White" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="TxtNomUtilisateurConnecte" Foreground="White" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                                <TextBlock x:Name="TxtRoleUtilisateurConnecte" Foreground="{StaticResource PinceauBarreLateraleTexte}" FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource BoutonBarreLaterale}" Margin="0,10,0,0"
+                                Click="BtnDeconnexion_Click" ToolTip="Fermer la session">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE7E8;" FontSize="13"/>
+                                <TextBlock Text="Se déconnecter" Margin="10,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,4,0,8">
+                        <TextBlock Text="PRINCIPAL" Style="{StaticResource TitreSectionMenu}"/>
+                        <RadioButton x:Name="MenuTableauDeBord" Style="{StaticResource ElementMenu}" Click="MenuTableauDeBord_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE80F;"/>
+                                <TextBlock Text="Tableau de bord" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuEtudiants" Style="{StaticResource ElementMenu}" Click="MenuEtudiants_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE716;"/>
+                                <TextBlock Text="Étudiants" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuInscriptions" Style="{StaticResource ElementMenu}" Click="MenuInscriptions_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8FA;"/>
+                                <TextBlock Text="Inscriptions" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuSaisieNotes" Style="{StaticResource ElementMenu}" Click="MenuSaisieNotes_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE70F;"/>
+                                <TextBlock Text="Saisie des notes" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="FINANCES" Style="{StaticResource TitreSectionMenu}"/>
+                        <RadioButton x:Name="MenuPaiements" Style="{StaticResource ElementMenu}" Click="MenuPaiements_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8C7;"/>
+                                <TextBlock Text="Paiements" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuImpayes" Style="{StaticResource ElementMenu}" Click="MenuImpayes_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE9D2;"/>
+                                <TextBlock Text="Impayés et soldes" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuTarifs" Style="{StaticResource ElementMenu}" Click="MenuTarifs_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8EC;"/>
+                                <TextBlock Text="Tarifs de scolarité" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="STRUCTURE" Style="{StaticResource TitreSectionMenu}"/>
+                        <RadioButton x:Name="MenuAnneesScolaires" Style="{StaticResource ElementMenu}" Click="MenuAnneesScolaires_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE787;"/>
+                                <TextBlock Text="Années scolaires" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuFilieres" Style="{StaticResource ElementMenu}" Click="MenuFilieres_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8B7;"/>
+                                <TextBlock Text="Filières" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuNiveaux" Style="{StaticResource ElementMenu}" Click="MenuNiveaux_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8FD;"/>
+                                <TextBlock Text="Niveaux" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuMatieres" Style="{StaticResource ElementMenu}" Click="MenuMatieres_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE82D;"/>
+                                <TextBlock Text="Matières" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuMatieresOffertes" Style="{StaticResource ElementMenu}" Click="MenuMatieresOffertes_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE8F1;"/>
+                                <TextBlock Text="Matières offertes" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="SYSTÈME" Style="{StaticResource TitreSectionMenu}"/>
+                        <RadioButton x:Name="MenuUtilisateurs" Style="{StaticResource ElementMenu}" Click="MenuUtilisateurs_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE77B;"/>
+                                <TextBlock Text="Utilisateurs" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="MenuParametres" Style="{StaticResource ElementMenu}" Click="MenuParametres_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icone}" Text="&#xE713;"/>
+                                <TextBlock Text="Paramètres" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Zone principale ===== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="{StaticResource PinceauSurface}"
+                    BorderBrush="{StaticResource PinceauBordure}" BorderThickness="0,0,0,1"
+                    Padding="32,18">
+                <DockPanel>
+                    <TextBlock x:Name="TxtDateDuJour" DockPanel.Dock="Right" VerticalAlignment="Center"
+                               Style="{StaticResource TexteSecondaire}"/>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtTitrePage" FontSize="22" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtSousTitrePage" Style="{StaticResource TexteSecondaire}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <ContentControl x:Name="MainContent" Grid.Row="1" Margin="32,24,32,24" Focusable="False"/>
+        </Grid>
+    </Grid>
+</Window>

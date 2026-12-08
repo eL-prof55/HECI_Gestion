@@ -1,0 +1,43 @@
+<UserControl x:Class="HECI_Gestion.Presentation.Views.NiveauxView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BoutonPrincipal}" Click="BtnNouveauNiveau_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icone}" Text="&#xE710;" FontSize="12"/>
+                    <TextBlock Text="Nouveau niveau" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{StaticResource TexteSecondaire}" VerticalAlignment="Center"
+                       Text="L'ordre détermine la progression (1 = première année)."/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CarteTableau}">
+            <DataGrid x:Name="DgNiveaux">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ordre" Binding="{Binding Ordre}" Width="90"/>
+                    <DataGridTextColumn Header="Libellé" Binding="{Binding Libelle}" Width="*"/>
+                    <DataGridTextColumn Header="Actif" Binding="{Binding EstActif, Converter={StaticResource BooleenVersOuiNon}}" Width="90"/>
+                    <DataGridTemplateColumn Header="Actions" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Désactiver" Style="{StaticResource BoutonDiscret}"
+                                            Tag="{Binding Id}" Click="BtnDesactiver_Click"/>
+                                    <Button Content="Réactiver" Style="{StaticResource BoutonDiscret}"
+                                            Tag="{Binding Id}" Click="BtnReactiver_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,506 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Couleurs ===== -->
+    <!-- Couleurs relevées sur le logo HECI -->
+    <Color x:Key="CouleurPrimaire">#022871</Color>
+    <Color x:Key="CouleurPrimaireFoncee">#011A52</Color>
+    <Color x:Key="CouleurPrimaireClaire">#E8EDF7</Color>
+    <Color x:Key="CouleurAccent">#F78802</Color>
+    <Color x:Key="CouleurRougeHeci">#E30613</Color>
+    <Color x:Key="CouleurFond">#F5F6FA</Color>
+    <Color x:Key="CouleurSurface">#FFFFFF</Color>
+    <Color x:Key="CouleurBordure">#E5E7EB</Color>
+    <Color x:Key="CouleurTexte">#111827</Color>
+    <Color x:Key="CouleurTexteSecondaire">#6B7280</Color>
+    <Color x:Key="CouleurSucces">#059669</Color>
+    <Color x:Key="CouleurDanger">#DC2626</Color>
+    <Color x:Key="CouleurAvertissement">#D97706</Color>
+    <Color x:Key="CouleurBarreLaterale">#011A52</Color>
+    <Color x:Key="CouleurBarreLateraleSurvol">#0B2A6B</Color>
+    <Color x:Key="CouleurBarreLateraleTexte">#AEB9D6</Color>
+
+    <SolidColorBrush x:Key="PinceauPrimaire" Color="{StaticResource CouleurPrimaire}"/>
+    <SolidColorBrush x:Key="PinceauPrimaireFonce" Color="{StaticResource CouleurPrimaireFoncee}"/>
+    <SolidColorBrush x:Key="PinceauPrimaireClair" Color="{StaticResource CouleurPrimaireClaire}"/>
+    <SolidColorBrush x:Key="PinceauAccent" Color="{StaticResource CouleurAccent}"/>
+    <SolidColorBrush x:Key="PinceauRougeHeci" Color="{StaticResource CouleurRougeHeci}"/>
+    <SolidColorBrush x:Key="PinceauFond" Color="{StaticResource CouleurFond}"/>
+    <SolidColorBrush x:Key="PinceauSurface" Color="{StaticResource CouleurSurface}"/>
+    <SolidColorBrush x:Key="PinceauBordure" Color="{StaticResource CouleurBordure}"/>
+    <SolidColorBrush x:Key="PinceauTexte" Color="{StaticResource CouleurTexte}"/>
+    <SolidColorBrush x:Key="PinceauTexteSecondaire" Color="{StaticResource CouleurTexteSecondaire}"/>
+    <SolidColorBrush x:Key="PinceauSucces" Color="{StaticResource CouleurSucces}"/>
+    <SolidColorBrush x:Key="PinceauDanger" Color="{StaticResource CouleurDanger}"/>
+    <SolidColorBrush x:Key="PinceauAvertissement" Color="{StaticResource CouleurAvertissement}"/>
+    <SolidColorBrush x:Key="PinceauBarreLaterale" Color="{StaticResource CouleurBarreLaterale}"/>
+    <SolidColorBrush x:Key="PinceauBarreLateraleSurvol" Color="{StaticResource CouleurBarreLateraleSurvol}"/>
+    <SolidColorBrush x:Key="PinceauBarreLateraleTexte" Color="{StaticResource CouleurBarreLateraleTexte}"/>
+    <SolidColorBrush x:Key="PinceauSurvolClair" Color="#F9FAFB"/>
+    <SolidColorBrush x:Key="PinceauLigneGrille" Color="#F1F2F6"/>
+
+    <FontFamily x:Key="PoliceIcones">Segoe MDL2 Assets</FontFamily>
+
+    <!-- ===== Fenêtres ===== -->
+    <Style x:Key="FenetrePrincipale" TargetType="Window">
+        <Setter Property="Icon" Value="pack://application:,,,/Ressources/Icones/HeciGestion.ico"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="Background" Value="{StaticResource PinceauFond}"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+
+    <Style x:Key="FenetreDialogue" TargetType="Window" BasedOn="{StaticResource FenetrePrincipale}">
+        <Setter Property="ResizeMode" Value="NoResize"/>
+        <Setter Property="SizeToContent" Value="Height"/>
+        <Setter Property="ShowInTaskbar" Value="False"/>
+    </Style>
+
+    <!-- ===== Textes ===== -->
+    <Style x:Key="TitreDialogue" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+    </Style>
+
+    <Style x:Key="TexteSecondaire" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexteSecondaire}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style x:Key="TitreCarte" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="LibelleChamp" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="#374151"/>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+
+    <Style x:Key="LibelleIndicateur" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexteSecondaire}"/>
+    </Style>
+
+    <Style x:Key="ValeurIndicateur" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="26"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="Margin" Value="0,6,0,0"/>
+    </Style>
+
+    <Style x:Key="TexteErreur" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauDanger}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style x:Key="TitreSectionMenu" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="#7F8DB3"/>
+        <Setter Property="Margin" Value="14,18,0,6"/>
+    </Style>
+
+    <Style x:Key="Icone" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource PoliceIcones}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== Conteneurs ===== -->
+    <Style x:Key="Carte" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <Style x:Key="CarteTableau" TargetType="Border" BasedOn="{StaticResource Carte}">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style x:Key="BandeauInformation" TargetType="Border">
+        <Setter Property="Background" Value="#FFFBEB"/>
+        <Setter Property="BorderBrush" Value="#FDE68A"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,8"/>
+    </Style>
+
+    <!-- ===== Boutons ===== -->
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="16,9"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Fond"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauSurvolClair}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource PinceauPrimaire}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Fond" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BoutonPrincipal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource PinceauPrimaire}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauPrimaire}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Fond"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauPrimaireFonce}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Fond" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BoutonDanger" TargetType="Button" BasedOn="{StaticResource BoutonPrincipal}">
+        <Setter Property="Background" Value="{StaticResource PinceauDanger}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauDanger}"/>
+    </Style>
+
+    <Style x:Key="BoutonDiscret" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauPrimaire}"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Fond" Background="{TemplateBinding Background}" CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauPrimaireClair}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Fond" Property="Opacity" Value="0.35"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BoutonBarreLaterale" TargetType="Button" BasedOn="{StaticResource BoutonDiscret}">
+        <Setter Property="Foreground" Value="{StaticResource PinceauBarreLateraleTexte}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Fond" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauBarreLateraleSurvol}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Menu latéral ===== -->
+    <Style x:Key="ElementMenu" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource PinceauBarreLateraleTexte}"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="10,1"/>
+        <Setter Property="GroupName" Value="MenuPrincipal"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Fond" Background="Transparent" CornerRadius="8" Padding="12,9">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauBarreLateraleSurvol}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource PinceauAccent}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Champs de saisie ===== -->
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Cadre"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Cadre" Property="BorderBrush" Value="#C7CAD1"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Cadre" Property="BorderBrush" Value="{StaticResource PinceauPrimaire}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Cadre" Property="Opacity" Value="0.6"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="PasswordBox">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border x:Name="Cadre"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Cadre" Property="BorderBrush" Value="#C7CAD1"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Cadre" Property="BorderBrush" Value="{StaticResource PinceauPrimaire}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="IsTextSearchEnabled" Value="True"/>
+        <Style.Resources>
+            <!-- La zone de saisie interne d'une liste modifiable garde le style Windows par défaut -->
+            <Style TargetType="TextBox"/>
+        </Style.Resources>
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <!-- ===== Tableaux ===== -->
+    <Style x:Key="PoigneeRedimensionnement" TargetType="Thumb">
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="Cursor" Value="SizeWE"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="Transparent"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#F9FAFB"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexteSecondaire}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="14,11"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PinceauBordure}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left"
+                               Style="{StaticResource PoigneeRedimensionnement}"/>
+                        <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right"
+                               Style="{StaticResource PoigneeRedimensionnement}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="14,0">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource PinceauPrimaireClair}"/>
+                <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGridRow">
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource PinceauSurvolClair}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserResizeRows" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource PinceauLigneGrille}"/>
+        <Setter Property="Background" Value="{StaticResource PinceauSurface}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="RowHeight" Value="42"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+        <Style.Resources>
+            <!-- Champ d'édition d'une cellule : sobre, sans cadre arrondi -->
+            <Style TargetType="TextBox">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="2,0"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+        </Style.Resources>
+    </Style>
+
+    <!-- ===== Onglets ===== -->
+    <Style TargetType="TabItem">
+        <Setter Property="Foreground" Value="{StaticResource PinceauTexteSecondaire}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Onglet" Padding="16,10" Margin="0,0,4,0"
+                            BorderThickness="0,0,0,2" BorderBrush="Transparent" Background="Transparent">
+                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Onglet" Property="BorderBrush" Value="{StaticResource PinceauPrimaire}"/>
+                            <Setter Property="Foreground" Value="{StaticResource PinceauPrimaire}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource PinceauTexte}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0,16,0,0"/>
+    </Style>
+
+</ResourceDictionary>
